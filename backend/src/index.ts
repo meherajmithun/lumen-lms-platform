@@ -7,6 +7,7 @@ import { registerRoleFilteredRelations } from './extensions/content-manager/role
 import { repairRoleRelations } from './bootstrap/repair-role-relations';
 import { repairLearningSessions } from './bootstrap/repair-learning-sessions';
 import { repairUsers } from './bootstrap/repair-users';
+import { migratePaymentProofs } from './bootstrap/migrate-payment-proofs';
 
 export default {
   register({ strapi }: { strapi: Core.Strapi }) {
@@ -28,6 +29,7 @@ export default {
     await repairRoleRelations(strapi);
     await repairProgress(strapi);
     await repairLearningSessions(strapi);
+    await migratePaymentProofs(strapi);
 
     if (process.env.SEED_DEMO_DATA === 'true') {
       await seedDemoData(strapi);

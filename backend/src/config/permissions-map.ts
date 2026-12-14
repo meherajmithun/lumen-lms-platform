@@ -77,6 +77,7 @@ const PROGRESS_OVERSIGHT = [
 const STUDENT_LEARNING = [
   'api::student-story.student-story.submit',
   'api::enrollment-application.enrollment-application.submit',
+  'api::enrollment-application.enrollment-application.uploadProof',
   'api::enrollment-application.enrollment-application.mine',
   'api::lesson.lesson.find',
   'api::lesson.lesson.findOne',
@@ -110,6 +111,7 @@ const ENROLLMENT_REVIEW = [
   'api::combo-offer.combo-offer.save',
   'api::enrollment-application.enrollment-application.queue',
   'api::enrollment-application.enrollment-application.review',
+  'api::enrollment-application.enrollment-application.proof',
 ];
 
 export const PERMISSIONS: Record<RoleType, string[]> = {

@@ -78,13 +78,6 @@ export async function getMyEnrollmentsOptional(): Promise<Enrollment[] | null> {
   }
 }
 
-export async function enrollInCourse(courseDocumentId: string): Promise<void> {
-  await strapiFetch('/enrollments', {
-    method: 'POST',
-    body: JSON.stringify({ data: { course: courseDocumentId } }),
-  });
-}
-
 export async function submitEnrollmentApplication(data: Record<string, unknown>): Promise<void> {
   await strapiFetch('/enrollment-applications', { method: 'POST', body: JSON.stringify({ data }) });
 }
@@ -92,10 +85,9 @@ export async function submitEnrollmentApplication(data: Record<string, unknown>)
 export async function uploadPaymentProof(file: File): Promise<string> {
   const form = new FormData();
   form.append('files', file, file.name);
-  const uploaded = await strapiFetch<Array<{ url?: string }>>('/upload', { method: 'POST', body: form });
-  const url = resolveStrapiMediaUrl(uploaded[0]?.url);
-  if (!url) throw new Error('The payment image upload did not return a URL.');
-  return url;
+  const uploaded = await strapiFetch<{ data: { proof?: string } }>('/enrollment-applications/proof', { method: 'POST', body: form });
+  if (!uploaded.data.proof) throw new Error('The payment image upload did not return a proof reference.');
+  return uploaded.data.proof;
 }
 
 export async function getEnrollmentApplications(): Promise<import('@/types/lms').EnrollmentApplication[]> {
