@@ -65,14 +65,19 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000). The Strapi backend runs at
 [http://localhost:1337](http://localhost:1337).
 
-Demo users are created automatically. They all use the password `Passw0rd!`:
+Demo users are created automatically. Use these credentials to explore each
+platform role and the seeded course data. Every account uses the password
+`Passw0rd!`:
 
-| Role | Email |
-|---|---|
-| Admin | `admin@lms.test` |
-| Content Manager | `cm@lms.test` |
-| Instructor | `instructor.a@lms.test` |
-| Student | `student1@lms.test` |
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@lms.test` | `Passw0rd!` |
+| Content Manager | `cm@lms.test` | `Passw0rd!` |
+| Instructor | `instructor.a@lms.test` | `Passw0rd!` |
+| Instructor | `instructor.b@lms.test` | `Passw0rd!` |
+| Student | `student1@lms.test` | `Passw0rd!` |
+| Student | `student2@lms.test` | `Passw0rd!` |
+| Student | `student3@lms.test` | `Passw0rd!` |
 
 ## Features overview
 
